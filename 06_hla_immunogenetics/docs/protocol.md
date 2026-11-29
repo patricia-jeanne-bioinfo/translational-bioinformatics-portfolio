@@ -1,0 +1,27 @@
+# Study protocol v0.1 — proposed, before screening
+
+## Population sampling
+Target 10 independent cohorts per macroregion: Africa (North 3, Sub-Saharan 7), Western Asia, Europe, South Asia, North-East Asia, South-East Asia, Oceania (including Australia), and Americas (North 5, South and Central 5; include Caribbean when eligible). Retain AFND's original region labels separately. These are analytic strata, not biological categories. Central Asia is not explicitly represented under this design; document coverage gaps. Quotas are targets, not eligibility overrides. If fewer cohorts qualify, report shortfall and use an unbalanced sensitivity panel; no substitutions across regions without documenting a protocol amendment.
+
+## Eligibility
+AFND Gold for each required locus: N >=50, two-field or higher resolution, frequency sum within 0.015 of 1 (AFND also allows 0.05 for phenotype-derived estimates; exclude these from the primary panel). Require full distributions, verifiable sample identity, source citation, unrelated individuals, and non-disease-selected cohorts. Missing loci or incomplete distributions are excluded from the complete-panel primary analysis, but may enter locus-specific analyses. Mixed-resolution Silver records may enter a separate sensitivity analysis only after valid resolution harmonization. Do not exclude a cohort merely because it has a mixed ancestry label. Investigate duplicate/overlapping cohorts, including umbrella registries, before selection. Do not treat absence of a reported allele as zero until distribution completeness is verified. Preserve expression suffixes and document ambiguous names and IPD-IMGT/HLA release.
+
+## Selection
+Screen all eligible candidates before examining diversity or matching outcomes. Prefer broader country coverage within each stratum, then eligible donor registry or healthy cohort, then highest minimum locus-specific N, then stable record ID as tie breaker. Keep a screening log with exclusions. Prioritize N >=100 in a sensitivity analysis; compare registry-only and all eligible cohorts, balanced and unbalanced panels. Do not select on observed diversity. The primary unit is a study cohort, not a country or ancestry category.
+
+## Analysis modules
+1. Acquisition: archive raw response, URL, retrieval time, checksum and data dictionary; establish API schema, pagination and completeness before bulk download. Verify results against AFND population pages and original studies.
+2. QC: check nomenclature, locus-specific denominators, duplicate alleles, frequency range and sum, resolution, cohort overlap, completeness and data provenance. Normalize only verified complete distributions within prespecified tolerance, recording original sums.
+3. Frequencies: compute expected gene diversity (1-sum(p^2)), effective number of alleles (1/sum(p^2)), observed reported allele count, and population distances (e.g. Hellinger). Compare at the cohort level; account for sample size, ascertainment and resolution. Report observed richness as sample-size dependent; rarefaction requires defensible counts. R: ordination and visualization; avoid treating marginal frequencies as individual genotypes.
+4. Genotype/haplotype subset: with appropriate individual genotypes, PyPop and Arlequin may test HWE, estimate LD and multilocus haplotypes; assess convergence, sample sizes and multiple testing. Observed heterozygosity requires genotype data. Published full haplotype distributions can support direct matching modeling; marginal allele frequencies cannot identify LD or multilocus haplotypes.
+5. Matching: use complete multilocus haplotype or compatible genotype distributions, account for phase ambiguity when summing haplotype pairs with the same unphased multilocus genotype. Under explicit HWE and independent donor draws, probability for recipient genotype g is 1-(1-q_g)^N, then average over recipient genotype probabilities. Scenario registry sizes 1,000; 10,000; 100,000; 1,000,000. Use A/B/C/DRB1 for clinical 8/8 model; add DQB1 for 10/10, DPB1 for exploratory 12/12. Distinguish genetic match potential from actual donor availability, donor age, DSA and clinical outcomes. A linkage-equilibrium model from allele frequencies is an exploratory sensitivity comparator only, not a clinical estimate. Use published NMDP haplotype distributions as an external benchmark where appropriate; not independent if source cohorts overlap.
+
+## Outputs
+Tables: screening and exclusions; final cohort metadata with locus-specific denominators; per-locus diversity; eligible haplotype subset and modeled matching scenarios. Figures: geographic coverage; locus-specific diversity; Hellinger ordination; allele heatmaps; matching curves (only eligible subsets). Include reproducible scripts, environment versions, validation tests, limitations, and source citations. No results are claimed yet.
+
+## References
+- AFND: https://allelefrequencies.net/ ; Gold criteria: https://allelefrequencies.net/gold.aspx ; API documentation: https://www.allelefrequencies.net/api-documentation/ . Gonzalez-Galarza et al., Nucleic Acids Research 2020;48:D783-D788.
+- Gragert et al. NEJM 2014;371:339-348. https://doi.org/10.1056/NEJMsa1311707
+- NMDP/CIBMTR contemporary guidelines, 2025. https://doi.org/10.1016/j.jtct.2025.07.004
+- PyPop documentation: https://pypop.org/docs/
+- External benchmark haplotypes: https://doi.org/10.5281/zenodo.4474442

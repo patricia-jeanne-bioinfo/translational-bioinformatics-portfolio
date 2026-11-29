@@ -1,0 +1,4 @@
+/data/raw/
+/data/curated_frequencies.csv
+__pycache__/
+*.pyc
